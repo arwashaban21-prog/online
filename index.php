@@ -59,7 +59,6 @@
                         <img src='$row[image]' class='card-img-top' alt='$row[name]'>
                         <div class='card-body'>
                             <h5 class='card-title fw-bold mb-1'>$row[name]</h5>
-                            <p class='text-muted small mb-3'>ملابس متوفرة</p>
                             <p class='card-text my-1 text-danger fw-bold'>السعر: $row[price] </p>
                         </div>
                     </div>
