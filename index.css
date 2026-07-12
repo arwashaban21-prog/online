@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    background-color: #f8f9fa;
+    direction: rtl; 
+}
+
+.custom-header {
+    background-color: #e0add4;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 30px 10%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); 
+}
+
+
+.custom-header .brand-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+}
+
+.custom-header .brand-container .site-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #212529;
+    margin: 0;
+}
+
+.custom-header .brand-container .site-logo {
+    height: 40px; /* حجم مثالي للوجو بجانب النصوص */
+    object-fit: contain;
+}
+
+/* تنسيق شريط البحث والزر الملحق به */
+.custom-header .search-container .search-form {
+    display: flex;
+    align-items: center;
+}
+
+.custom-header .search-container .search-input {
+    padding: 8px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 0 4px 4px 0; 
+    outline: none;
+    font-size: 14px;
+    width: 260px; 
+}
+
+.custom-header .search-container .search-input:focus {
+    border-color: #0d6efd; 
+}
+
+.custom-header .search-container .search-btn {
+    padding: 8px 22px;
+    background-color: #1AC15C; 
+    color: white;
+    border: none;
+    border-radius: 4px 0 0 4px; 
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.custom-header .search-container .search-btn:hover {
+    background-color: #149647; 
+}
+
+/* ========================================================
+   3. تنسيقات إضافية مخصصة لكروت المنتجات (الجديد)
+   ======================================================== */
+.style-card {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    border: 1px solid #eef0f2;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.style-card:hover {
+    transform: translateY(-4px); /* حركة انسيابية خفيفة للأعلى عند تمرير الماوس */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.style-card .card-img-top {
+    height: 280px; 
+    object-fit: cover; 
+}
+
+/* ========================================================
+  
+   ======================================================== */
+.main {
+    width: 40%;
+    box-shadow: 1px 1px 10px silver;
+    margin: 45px auto; /* تم توسيط لوحة الأدمن لتظهر منسقة في المنتصف */
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main img {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.main h2 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.main input {
+    margin-bottom: 10px;
+    width:105%;
+    padding: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    
+}
+
+.main button {
+    border: none;
+    padding: 10px;
+    width: 40%;
+    font-weight: bold;
+    font-size: 15px;
+    background-color: #1AC15C;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 15px;
+    white-space: nowrap; /* تم تصحيح الخطأ الإملائي هنا */
+}
+
+.main label {
+    display: inline-block;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    background-color: #1F87CF;
+    color: white;
+}
+
+.main a {
+    text-decoration: none;
+    font-size: 20px;
+    color: rgb(190, 56, 32);
+    font-weight: bold;
+    display: inline-block;
+    margin-top:10px;
+}
