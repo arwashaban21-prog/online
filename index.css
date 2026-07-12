@@ -33,11 +33,11 @@ body {
 }
 
 .custom-header .brand-container .site-logo {
-    height: 40px; /* حجم مثالي للوجو بجانب النصوص */
+    height: 40px; 
     object-fit: contain;
 }
 
-/* تنسيق شريط البحث والزر الملحق به */
+
 .custom-header .search-container .search-form {
     display: flex;
     align-items: center;
@@ -72,9 +72,7 @@ body {
     background-color: #149647; 
 }
 
-/* ========================================================
-   3. تنسيقات إضافية مخصصة لكروت المنتجات (الجديد)
-   ======================================================== */
+
 .style-card {
     box-shadow: 0 4px 12px rgba(0,0,0,0.04);
     border: 1px solid #eef0f2;
@@ -84,7 +82,7 @@ body {
 }
 
 .style-card:hover {
-    transform: translateY(-4px); /* حركة انسيابية خفيفة للأعلى عند تمرير الماوس */
+    transform: translateY(-4px); 
     box-shadow: 0 6px 15px rgba(0,0,0,0.08);
 }
 
@@ -93,13 +91,11 @@ body {
     object-fit: cover; 
 }
 
-/* ========================================================
   
-   ======================================================== */
 .main {
     width: 40%;
     box-shadow: 1px 1px 10px silver;
-    margin: 45px auto; /* تم توسيط لوحة الأدمن لتظهر منسقة في المنتصف */
+    margin: 45px auto; 
     padding: 20px;
     background-color: #ffffff;
     border-radius: 8px;
@@ -137,8 +133,7 @@ body {
     color: white;
     cursor: pointer;
     margin-bottom: 15px;
-    white-space: nowrap; /* تم تصحيح الخطأ الإملائي هنا */
-}
+    white-space: nowrap; 
 
 .main label {
     display: inline-block;
