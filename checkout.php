@@ -9,7 +9,6 @@ if (!isset($_SESSION['user_id'])) {
 
 $USER_ID = $_SESSION['user_id'];
 
-// 1. جيبي كل منتجات عربة هاد المستخدم
 $stmt = $con->prepare("SELECT * FROM addcard WHERE user_id = ?");
 $stmt->bind_param("i", $USER_ID);
 $stmt->execute();
@@ -21,7 +20,6 @@ if ($cartItems->num_rows == 0) {
     exit();
 }
 
-// 2. احسبي السعر الإجمالي
 $total = 0;
 $items = [];
 while ($row = $cartItems->fetch_assoc()) {
@@ -30,14 +28,12 @@ while ($row = $cartItems->fetch_assoc()) {
     $items[] = $row;
 }
 
-// 3. أنشئي سجل جديد بجدول orders
 $statusDefault = 'pending';
 $orderStmt = $con->prepare("INSERT INTO orders (user_id, total_price, status) VALUES (?, ?, ?)");
 $orderStmt->bind_param("ids", $USER_ID, $total, $statusDefault);
 $orderStmt->execute();
 $orderId = $con->insert_id;
 
-// 4. سجلي كل منتج بجدول order_details
 foreach ($items as $item) {
     $priceNumber = (float) preg_replace('/[^0-9.]/', '', $item['price']);
     $quantity = 1;
@@ -47,7 +43,6 @@ foreach ($items as $item) {
     $detailStmt->execute();
 }
 
-// 5. فرغي عربة هاد المستخدم بعد ما تحول لطلب
 $clearStmt = $con->prepare("DELETE FROM addcard WHERE user_id = ?");
 $clearStmt->bind_param("i", $USER_ID);
 $clearStmt->execute();
