@@ -1,13 +1,11 @@
 <?php
 session_start();
 
-// التحقق: هل المستخدم مسجل دخول؟
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
 }
 
-// التحقق: هل هو أدمن فعلاً؟
 if ($_SESSION['role'] !== 'admin') {
     header("Location: shop.php");
     exit();
