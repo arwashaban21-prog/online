@@ -42,10 +42,8 @@
         <div class="row row-cols-1 row-cols-md-3 g-4">
             
             <?php
-            // تضمين ملف الاتصال بقاعدة البيانات الخاص بكِ
             include('config.php');
             
-            // استعلام جلب المنتجات المرفوعة من جدول prod
             if (isset($_GET['btn_search']) && !empty($_GET['search_word'])) {
                 $search = mysqli_real_escape_string($con, $_GET['search_word']);
                 $result = mysqli_query($con, "SELECT * FROM prod WHERE name LIKE '%$search%'");
