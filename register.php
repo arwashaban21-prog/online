@@ -9,7 +9,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST['email']);
     $password = $_POST['password'];
 
-    // 1. التحقق من صحة المدخلات (Validation)
     if (empty($username) || empty($email) || empty($password)) {
         $error = "الرجاء تعبئة جميع الحقول";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -17,7 +16,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (strlen($password) < 6) {
         $error = "كلمة المرور يجب أن تكون 6 أحرف على الأقل";
     } else {
-        // 2. التأكد إنه الإيميل مش مستخدم قبل هيك
         $check = $con->prepare("SELECT id FROM users WHERE email = ?");
         $check->bind_param("s", $email);
         $check->execute();
@@ -26,10 +24,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if ($check->num_rows > 0) {
             $error = "هذا البريد الإلكتروني مستخدم مسبقاً";
         } else {
-            // 3. تشفير كلمة المرور قبل تخزينها (أمان)
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-            // 4. إدخال المستخدم الجديد (بصلاحية user دائماً، ماعدا الأدمن يلي منضيفه يدوي)
             $stmt = $con->prepare("INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, 'user')");
             $stmt->bind_param("sss", $username, $email, $hashedPassword);
 
